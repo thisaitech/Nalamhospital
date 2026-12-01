@@ -302,27 +302,7 @@ export default function DashboardScreen() {
 
   const todayShiftTimingLabel = useMemo(() => {
     const assigned = upcomingShifts.find((s) => s.date === todayKey);
-    const shiftChangeCancelledToday = notifications.some(
-      (n) =>
-        n.relatedDate === todayKey &&
-        (n.type === 'shift_change_cancel_approved' ||
-          (n.type === 'shift_change_day' && n.cancelled))
-    );
-    const assignmentRestored =
-      assigned?.notes?.toLowerCase().includes('cancelled') ||
-      assigned?.notes?.toLowerCase().includes('restored');
-
-    if (shiftChangeCancelledToday || assignmentRestored) {
-      if (!employee) return null;
-      if (employee.is24HourDuty) {
-        return `${employee.dayShiftStart || '08:00'}–${employee.dayShiftEnd || '08:00'}`;
-      }
-      if (employee.nightShiftEnabled && !employee.dayShiftEnabled) {
-        return `${employee.nightShiftStart || '20:00'}–${employee.nightShiftEnd || '08:00'}`;
-      }
-      return `${employee.dayShiftStart || '08:00'}–${employee.dayShiftEnd || '20:00'}`;
-    }
-
+    // The date-specific assignment is authoritative, including restored/cancelled changes.
     if (assigned?.startTime && assigned?.endTime) {
       return `${assigned.startTime}–${assigned.endTime}`;
     }
@@ -336,7 +316,7 @@ export default function DashboardScreen() {
       return `${employee.nightShiftStart || '20:00'}–${employee.nightShiftEnd || '08:00'}`;
     }
     return `${employee.dayShiftStart || '08:00'}–${employee.dayShiftEnd || '20:00'}`;
-  }, [employee, upcomingShifts, todayKey, notifications]);
+  }, [employee, upcomingShifts, todayKey]);
 
   const punchButtonTitle = punchLoading
     ? 'Please wait...'

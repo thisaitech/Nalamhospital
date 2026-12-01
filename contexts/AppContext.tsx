@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { format } from 'date-fns';
 
 import { DEMO_LOGINS } from '@/constants/config';
 import {
@@ -388,7 +389,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [clinicEmployees, clinicPendingApprovals, clinicPendingLeaveCancelRequests, clinicPendingShiftChangeCancelRequests, clinicPendingAttendanceApprovals, clinicPendingOutOfClinicPunchApprovals]);
 
   const refreshData = useCallback(async () => {
-    const today = new Date().toISOString().split('T')[0];
+    // Shift assignment dates are local calendar dates (not UTC instants).
+    const today = format(new Date(), 'yyyy-MM-dd');
     const [messages, onLeave, shiftsToday] = await Promise.all([
       loadAdminBroadcasts(),
       getPeopleOnLeaveToday(today),

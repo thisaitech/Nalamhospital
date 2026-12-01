@@ -536,7 +536,7 @@ export function AttendanceCalendarPanel({
                   <Text style={[styles.detailMeta, { color: colors.textSecondary }]}>
                     Late {formatMinutesLabel(row.lateMinutes)}
                     {row.shift
-                      ? ` · Shift ${formatDisplayTime(row.shift.startTime)}–${formatDisplayTime(row.shift.endTime)}`
+                      ? ` · Shift ${row.shift.startTime}–${row.shift.endTime}`
                       : ''}
                   </Text>
                   <Text style={[styles.detailMeta, { color: colors.textSecondary }]}>

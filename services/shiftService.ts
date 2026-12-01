@@ -1,4 +1,5 @@
 import { DEFAULT_FULL_DAY_SHIFT } from '@/constants/config';
+import { format } from 'date-fns';
 import {
   loadAllShiftAssignments,
   loadNormalShiftTimings,
@@ -330,10 +331,11 @@ export async function removeShiftAssignment(id: string): Promise<void> {
 }
 
 export async function getUpcomingShifts(employeeId: string, days = 14): Promise<ShiftAssignment[]> {
-  const today = new Date().toISOString().split('T')[0];
+  // Assignment dates are stored as local YYYY-MM-DD calendar values.
+  const today = format(new Date(), 'yyyy-MM-dd');
   const end = new Date();
   end.setDate(end.getDate() + days);
-  const toDate = end.toISOString().split('T')[0];
+  const toDate = format(end, 'yyyy-MM-dd');
   return loadShiftsInRange(today, toDate, employeeId);
 }
 
